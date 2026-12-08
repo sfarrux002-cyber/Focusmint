@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>FocusMint</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: #090d16;
+        color: #f3f4f6;
+        font-family: system-ui, -apple-system, sans-serif;
+        text-align: center;
+        padding: 24px;
+      }
+      .card {
+        max-width: 360px;
+        padding: 24px;
+        border-radius: 16px;
+        background: #111827;
+        border: 1px solid #1f2937;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 20px;
+        color: #10b981;
+      }
+      p {
+        margin: 0 0 16px;
+        font-size: 14px;
+        color: #9ca3af;
+        line-height: 1.5;
+      }
+      button {
+        padding: 10px 20px;
+        border-radius: 999px;
+        border: none;
+        background: #10b981;
+        color: #052e16;
+        font-weight: 600;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <h1>FocusMint Offline</h1>
+      <p>Unable to reach FocusMint right now. Check your internet connection and try again.</p>
+      <button type="button" onclick="window.location.reload()">Retry</button>
+    </main>
+  </body>
+</html>

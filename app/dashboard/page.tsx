@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { BookOpen, Dumbbell, LockKeyhole, MonitorPlay, Play, Plus, RotateCcw } from 'lucide-react';
 import { AppHeader } from '@/components/AppHeader';
+import { AndroidBlockerCard } from '@/components/AndroidBlockerCard';
 import { useWallet } from '@/components/WalletProvider';
 import { formatMultiplier, type TxCategory } from '@/lib/constants';
 import type { Transaction } from '@/lib/types';
@@ -207,6 +208,14 @@ export default function DashboardPage() {
             );
           })}
         </section>
+
+        <AndroidBlockerCard
+          syncedBalanceMins={
+            wallet.activeSpend && wallet.activeSpend.remainingMs > 0
+              ? Math.max(wallet.balanceMins, Math.ceil(wallet.activeSpend.remainingMs / 60_000))
+              : wallet.balanceMins
+          }
+        />
 
         {/* Time Ledger List */}
         <section

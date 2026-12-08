@@ -3,6 +3,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { CATEGORIES, WALLET_CAP_MINS } from '@/lib/constants';
 import { apiFetch } from '@/lib/apiClient';
+import { AppBlocker } from '@/lib/native/appBlocker';
 import type { WalletSnapshot } from '@/lib/types';
 
 interface WalletContextValue {
@@ -47,6 +48,11 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
       const snap = await apiFetch<WalletSnapshot>('/api/wallet');
       setWallet(snap);
       setError(null);
+      const effectiveMins =
+        snap.activeSpend && snap.activeSpend.remainingMs > 0
+          ? Math.max(snap.balanceMins, Math.ceil(snap.activeSpend.remainingMs / 60_000))
+          : snap.balanceMins;
+      void AppBlocker.syncBalance(effectiveMins);
       return snap;
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Unable to sync wallet');
@@ -59,6 +65,12 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     void refresh();
   }, [refresh]);
+
+  // Expose native Android AppBlocker bridge for direct console/dashboard testing when running in Capacitor
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    (window as Window & { FocusMintAppBlocker?: typeof AppBlocker }).FocusMintAppBlocker = AppBlocker;
+  }, []);
 
   // Listen for cross-tab wallet updates via BroadcastChannel
   useEffect(() => {
