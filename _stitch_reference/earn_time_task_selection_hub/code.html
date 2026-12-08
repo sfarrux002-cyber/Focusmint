@@ -1,0 +1,226 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FocusMint — Choose Your Proof of Effort</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#090D16',
+        'on-surface': '#EEF0FE',
+        'on-surface-muted': '#8D909D',
+        'surface-container': '#111827',
+        'surface-container-high': '#181B25',
+        'surface-tint': '#121E18',
+        'outline': '#434751',
+        'outline-variant': '#1F2937',
+        'primary': '#10B981',
+        'on-primary': '#002113',
+        'primary-container': '#003824',
+        'on-primary-container': '#6FFBBE',
+        'secondary': '#F59E0B',
+        'on-secondary': '#2A1700',
+        'secondary-container': '#472A00',
+        'on-secondary-container': '#FFDDB8',
+        'error': '#FF5449',
+        'on-error': '#2A2A2A',
+        'error-container': '#690005',
+        'on-error-container': '#FFDAD6',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Mono"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500;600;700&amp;family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] max-w-4xl mx-auto px-page-margin py-gutter-lg flex flex-col gap-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation Bar -->
+    <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <a href="../dashboard/FocusMintDashboard.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Dashboard" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container border border-outline-variant text-on-surface transition-colors duration-state-change hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        </a>
+        <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Choose Your Proof of Effort</h1>
+      </div>
+
+      <span data-component-id="badge-streak" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-primary-container/60 border border-primary text-on-primary-container font-mono text-mono-sm tabular-nums">
+        <span class="material-symbols-outlined text-title-md text-secondary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bolt</span>
+        <span data-design-text-token="mono-sm">1.25x Streak Boost</span>
+      </span>
+    </header>
+
+    <!-- Stacked Interactive Proof Cards -->
+    <main class="flex flex-col gap-gutter-md">
+
+      <!-- Card 1: Proof of Knowledge -->
+      <article role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="bg-surface-container border border-outline-variant rounded-xl p-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-lg transition-colors duration-state-change hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+        <div class="flex items-start gap-gutter-md">
+          <div class="w-12 h-12 rounded-lg bg-primary-container border border-primary/40 flex items-center justify-center text-primary shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">photo_camera</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm flex-wrap">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Proof of Knowledge</h2>
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-container-high border border-outline-variant font-label text-label-sm text-on-surface-muted">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">menu_book</span>
+                <span data-design-text-token="label-sm">AI Quiz</span>
+              </span>
+            </div>
+            <p class="font-body text-body-md text-on-surface-muted max-w-prose" data-design-text-token="body-md">
+              Snap a photo of your book or notes and pass a 3-question AI comprehension quiz
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-md self-end sm:self-center shrink-0">
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="success" class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container border border-primary font-mono text-mono-md tabular-nums">
+            <span data-design-text-token="mono-md">+25m</span>
+          </span>
+          <span class="material-symbols-outlined text-on-surface-muted" aria-hidden="true">chevron_right</span>
+        </div>
+      </article>
+
+      <!-- Card 2: Edge Pose Workout -->
+      <article data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="bg-surface-container border border-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-md transition-colors duration-state-change hover:border-primary">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+          <div class="flex items-start gap-gutter-md">
+            <div class="w-12 h-12 rounded-lg bg-primary-container border border-primary/40 flex items-center justify-center text-primary shrink-0">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">accessibility_new</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Edge Pose Workout</h2>
+                <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-surface-tint border border-primary/40 font-label text-label-sm text-on-primary-container">
+                  <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">verified_user</span>
+                  <span data-design-text-token="label-sm">On-Device AI • No Video Uploaded</span>
+                </span>
+              </div>
+              <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+                Real-time skeletal rep verification running 100% locally in your browser.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-md self-end sm:self-center shrink-0">
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="success" class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container border border-primary font-mono text-mono-md tabular-nums">
+              <span data-design-text-token="mono-md">+12m</span>
+            </span>
+            <span class="material-symbols-outlined text-on-surface-muted" aria-hidden="true">chevron_right</span>
+          </div>
+        </div>
+
+        <!-- Selectable Exercise Sub-pills -->
+        <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs pl-0 sm:pl-16" role="group" aria-label="Select workout exercise">
+          <button type="button" data-exercise-pill class="px-4 py-2 rounded-full bg-primary-container border border-primary text-on-primary-container font-label text-label-sm transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">20 Squats</span>
+          </button>
+          <button type="button" data-exercise-pill class="px-4 py-2 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-muted hover:text-on-surface font-label text-label-sm transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">15 Push-ups</span>
+          </button>
+          <button type="button" data-exercise-pill class="px-4 py-2 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-muted hover:text-on-surface font-label text-label-sm transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">40 Jumping Jacks</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- Card 3: Tab-Locked Focus -->
+      <article role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="bg-surface-container border border-outline-variant rounded-xl p-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-lg transition-colors duration-state-change hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+        <div class="flex items-start gap-gutter-md">
+          <div class="w-12 h-12 rounded-lg bg-primary-container border border-primary/40 flex items-center justify-center text-primary shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">lock_clock</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Tab-Locked Focus</h2>
+            <p class="font-body text-body-md text-on-surface-muted max-w-prose" data-design-text-token="body-md">
+              25 minutes of uninterrupted deep work. Switching tabs resets progress.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-md self-end sm:self-center shrink-0">
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="success" class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container border border-primary font-mono text-mono-md tabular-nums">
+            <span data-design-text-token="mono-md">+18m</span>
+          </span>
+          <span class="material-symbols-outlined text-on-surface-muted" aria-hidden="true">chevron_right</span>
+        </div>
+      </article>
+
+    </main>
+  </div>
+
+  <script>
+    document.querySelectorAll('[data-exercise-pill]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-exercise-pill]').forEach((other) => {
+          other.className = 'px-4 py-2 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-muted hover:text-on-surface font-label text-label-sm transition-colors duration-state-change';
+        });
+        btn.className = 'px-4 py-2 rounded-full bg-primary-container border border-primary text-on-primary-container font-label text-label-sm transition-colors duration-state-change';
+      });
+    });
+  </script>
+
+
+</body></html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FocusMint — AI Comprehension Quiz</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#090D16',
+        'on-surface': '#EEF0FE',
+        'on-surface-muted': '#8D909D',
+        'surface-container': '#111827',
+        'surface-container-high': '#181B25',
+        'surface-tint': '#121E18',
+        'outline': '#434751',
+        'outline-variant': '#1F2937',
+        'primary': '#10B981',
+        'on-primary': '#002113',
+        'primary-container': '#003824',
+        'on-primary-container': '#6FFBBE',
+        'secondary': '#F59E0B',
+        'on-secondary': '#2A1700',
+        'secondary-container': '#472A00',
+        'on-secondary-container': '#FFDDB8',
+        'error': '#FF5449',
+        'on-error': '#2A2A2A',
+        'error-container': '#690005',
+        'on-error-container': '#FFDAD6',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Mono"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500;600;700&amp;family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Blurred Dark Backdrop with Underlying Context -->
+  <div class="relative min-h-[1024px] flex items-center justify-center p-page-margin" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div aria-hidden="true" class="fixed inset-0 bg-surface pointer-events-none">
+      <div class="max-w-4xl mx-auto p-gutter-xl opacity-25 flex flex-col gap-gutter-lg">
+        <div class="h-10 w-64 rounded-lg bg-surface-container border border-outline-variant"></div>
+        <div class="h-48 w-full rounded-xl bg-surface-container border border-outline-variant"></div>
+        <div class="h-48 w-full rounded-xl bg-surface-container border border-outline-variant"></div>
+      </div>
+      <div class="fixed inset-0 bg-surface/75 backdrop-blur-md"></div>
+    </div>
+
+    <!-- Centered Modal Overlay -->
+    <section role="dialog" aria-modal="true" aria-labelledby="quiz-question-prompt" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" class="relative z-10 w-full max-w-xl bg-surface-container border border-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-lg shadow-2xl">
+      <!-- Top Row: Step Indicators, Verified Source Badge, Circular Countdown Timer -->
+      <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-sm">
+          <!-- 3-Question Step Indicators -->
+          <div class="flex items-center gap-gutter-sm" aria-label="Question 2 of 3">
+            <!-- Step 1: Completed -->
+            <span class="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center font-mono text-mono-sm">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
+            </span>
+            <span class="w-6 h-0.5 bg-primary rounded-full" aria-hidden="true"></span>
+            <!-- Step 2: Active -->
+            <span class="w-7 h-7 rounded-full bg-primary-container border-2 border-primary text-on-primary-container flex items-center justify-center font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">2</span>
+            <span class="w-6 h-0.5 bg-outline-variant rounded-full" aria-hidden="true"></span>
+            <!-- Step 3: Upcoming -->
+            <span class="w-7 h-7 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-muted flex items-center justify-center font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">3</span>
+          </div>
+
+          <!-- Verified Source Badge -->
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-tint border border-primary/40 font-label text-label-sm text-on-primary-container w-fit">
+            <span class="material-symbols-outlined text-body-md text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+            <span data-design-text-token="label-sm">Book Page Verified • 312 words</span>
+          </span>
+        </div>
+
+        <!-- Circular Countdown Timer (32s in Warm Amber) -->
+        <div class="relative w-14 h-14 flex items-center justify-center shrink-0" aria-label="32 seconds remaining">
+          <svg class="w-14 h-14 -rotate-90" viewBox="0 0 56 56" aria-hidden="true">
+            <circle cx="28" cy="28" r="24" fill="none" stroke="#181B25" stroke-width="4"></circle>
+            <circle cx="28" cy="28" r="24" fill="none" stroke="#F59E0B" stroke-width="4" stroke-linecap="round" stroke-dasharray="150.8" stroke-dashoffset="42"></circle>
+          </svg>
+          <span class="absolute font-mono text-mono-sm text-secondary tabular-nums" data-design-text-token="mono-sm">32s</span>
+        </div>
+      </header>
+
+      <!-- Question Prompt -->
+      <div class="flex flex-col gap-gutter-md">
+        <h1 id="quiz-question-prompt" class="font-headline text-headline-md text-on-surface text-balance" data-design-text-token="headline-md">
+          According to the scanned passage on feedback loops, why do reinforcing loops accelerate system behavior over time?
+        </h1>
+
+        <!-- Four Selectable Answer Cards (A, B, C, D) -->
+        <div class="flex flex-col gap-gutter-sm" role="radiogroup" aria-label="Answer choices">
+          <button type="button" data-answer-option="A" role="radio" aria-checked="false" class="w-full text-left p-gutter-md rounded-md bg-surface-container-high border border-outline-variant hover:border-outline flex items-start gap-gutter-md transition-colors duration-state-change">
+            <span class="w-7 h-7 rounded-sm bg-surface-container border border-outline-variant flex items-center justify-center font-mono text-mono-sm text-on-surface-muted shrink-0" data-design-text-token="mono-sm">A</span>
+            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">They introduce external delays that dampen any initial oscillation.</span>
+          </button>
+
+          <button type="button" data-answer-option="B" role="radio" aria-checked="true" class="w-full text-left p-gutter-md rounded-md bg-primary-container/50 border border-primary flex items-start gap-gutter-md transition-colors duration-state-change">
+            <span class="w-7 h-7 rounded-sm bg-primary text-on-primary flex items-center justify-center font-mono text-mono-sm shrink-0" data-design-text-token="mono-sm">B</span>
+            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Each increase in the stock compounds future inflows in the same direction.</span>
+          </button>
+
+          <button type="button" data-answer-option="C" role="radio" aria-checked="false" class="w-full text-left p-gutter-md rounded-md bg-surface-container-high border border-outline-variant hover:border-outline flex items-start gap-gutter-md transition-colors duration-state-change">
+            <span class="w-7 h-7 rounded-sm bg-surface-container border border-outline-variant flex items-center justify-center font-mono text-mono-sm text-on-surface-muted shrink-0" data-design-text-token="mono-sm">C</span>
+            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">They cap resource consumption automatically once a threshold is met.</span>
+          </button>
+
+          <button type="button" data-answer-option="D" role="radio" aria-checked="false" class="w-full text-left p-gutter-md rounded-md bg-surface-container-high border border-outline-variant hover:border-outline flex items-start gap-gutter-md transition-colors duration-state-change">
+            <span class="w-7 h-7 rounded-sm bg-surface-container border border-outline-variant flex items-center justify-center font-mono text-mono-sm text-on-surface-muted shrink-0" data-design-text-token="mono-sm">D</span>
+            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">They eliminate outflows completely during periods of high demand.</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Full-Width Submit Answer Button -->
+      <footer>
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full py-3.5 rounded-full bg-primary text-on-primary font-label text-label-lg transition-opacity duration-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span data-design-text-token="label-lg">Submit Answer</span>
+        </button>
+      </footer>
+    </section>
+  </div>
+
+  <script>
+    const options = document.querySelectorAll('[data-answer-option]');
+    options.forEach((opt) => {
+      opt.addEventListener('click', () => {
+        options.forEach((other) => {
+          other.setAttribute('aria-checked', 'false');
+          other.className = 'w-full text-left p-gutter-md rounded-md bg-surface-container-high border border-outline-variant hover:border-outline flex items-start gap-gutter-md transition-colors duration-state-change';
+          other.firstElementChild.className = 'w-7 h-7 rounded-sm bg-surface-container border border-outline-variant flex items-center justify-center font-mono text-mono-sm text-on-surface-muted shrink-0';
+        });
+        opt.setAttribute('aria-checked', 'true');
+        opt.className = 'w-full text-left p-gutter-md rounded-md bg-primary-container/50 border border-primary flex items-start gap-gutter-md transition-colors duration-state-change';
+        opt.firstElementChild.className = 'w-7 h-7 rounded-sm bg-primary text-on-primary flex items-center justify-center font-mono text-mono-sm shrink-0';
+      });
+    });
+  </script>
+
+
+</body></html>

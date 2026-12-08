@@ -1,0 +1,368 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FocusMint — Analytics &amp; Time Ledger</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#090D16',
+        'on-surface': '#EEF0FE',
+        'on-surface-muted': '#8D909D',
+        'surface-container': '#111827',
+        'surface-container-high': '#181B25',
+        'surface-tint': '#121E18',
+        'outline': '#434751',
+        'outline-variant': '#1F2937',
+        'primary': '#10B981',
+        'on-primary': '#002113',
+        'primary-container': '#003824',
+        'on-primary-container': '#6FFBBE',
+        'secondary': '#F59E0B',
+        'on-secondary': '#2A1700',
+        'secondary-container': '#472A00',
+        'on-secondary-container': '#FFDDB8',
+        'error': '#FF5449',
+        'on-error': '#2A2A2A',
+        'error-container': '#690005',
+        'on-error-container': '#FFDAD6',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Mono"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500;600;700&amp;family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] max-w-6xl mx-auto px-page-margin py-gutter-lg flex flex-col gap-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Destination Header -->
+    <header class="flex items-center justify-between gap-gutter-md py-gutter-xs">
+      <div class="flex items-center gap-gutter-lg">
+        <a href="../dashboard/FocusMintDashboard.html" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg">
+          <span class="w-9 h-9 rounded-md bg-primary-container border border-primary flex items-center justify-center">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="8" stroke="#10B981" stroke-width="2.2"></circle>
+              <path d="M12 7.5V12L15 14" stroke="#6FFBBE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </span>
+          <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">FocusMint</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden sm:flex items-center gap-gutter-xs bg-surface-container border border-outline-variant rounded-full p-1">
+          <a href="../dashboard/FocusMintDashboard.html" class="px-gutter-md py-1.5 rounded-full text-on-surface-muted hover:text-on-surface font-label text-label-sm transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">Dashboard</span>
+          </a>
+          <a href="#" aria-current="page" class="px-gutter-md py-1.5 rounded-full bg-surface-container-high text-on-surface font-label text-label-sm">
+            <span data-design-text-token="label-sm">Analytics</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-gutter-md">
+        <span data-component-id="badge-streak" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-primary-container/60 border border-primary text-on-primary-container font-mono text-mono-sm tabular-nums">
+          <span class="material-symbols-outlined text-title-md text-secondary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>
+          <span data-design-text-token="mono-sm">7d • 1.25x</span>
+        </span>
+
+        <button type="button" aria-label="Account profile" class="w-10 h-10 rounded-full bg-surface-container border border-outline-variant flex items-center justify-center overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="8.5" r="3.5" stroke="#10B981" stroke-width="1.8"></circle>
+            <path d="M5.5 19.5C6.8 16.2 9.2 14.5 12 14.5C14.8 14.5 17.2 16.2 18.5 19.5" stroke="#6FFBBE" stroke-width="1.8" stroke-linecap="round"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex flex-col gap-gutter-lg">
+
+      <!-- Top Three KPI Metric Cards -->
+      <section aria-label="Weekly KPIs" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Total Earned This Week</span>
+          <div class="flex items-baseline justify-between gap-gutter-sm">
+            <span class="font-mono text-display-lg-mobile text-on-surface tabular-nums" data-design-text-token="display-lg-mobile">340m</span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">+18%</span>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Earned vs. Spent Ratio</span>
+          <div class="flex items-baseline justify-between gap-gutter-sm">
+            <span class="font-mono text-display-lg-mobile text-primary tabular-nums" data-design-text-token="display-lg-mobile">1.3x</span>
+            <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Net surplus</span>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Active Streak</span>
+          <div class="flex items-baseline justify-between gap-gutter-sm">
+            <span class="font-mono text-display-lg-mobile text-secondary tabular-nums" data-design-text-token="display-lg-mobile">7 Days</span>
+            <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">1.25x boost</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Middle Section: 7-Day Grouped Bar Chart + Effort Breakdown Donut Chart -->
+      <section aria-label="Weekly effort charts" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-stretch">
+
+        <!-- 7-Day Grouped Bar Chart -->
+        <article class="lg:col-span-8 bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-lg">
+          <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">7-Day Minutes Earned vs. Spent</h1>
+            <div class="flex items-center gap-gutter-md">
+              <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-on-surface-muted">
+                <span class="w-2.5 h-2.5 rounded-sm bg-primary" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm">Minutes Earned</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-on-surface-muted">
+                <span class="w-2.5 h-2.5 rounded-sm bg-secondary" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm">Minutes Spent</span>
+              </span>
+            </div>
+          </header>
+
+          <!-- Clean Grouped Bar Chart -->
+          <div class="grid grid-cols-7 gap-gutter-sm items-end h-52 pt-gutter-md border-b border-outline-variant pb-gutter-sm">
+            <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+              <div class="flex items-end gap-1 h-40">
+                <div class="w-3.5 bg-primary rounded-t-sm h-24" title="Mon Earned: 45m"></div>
+                <div class="w-3.5 bg-secondary rounded-t-sm h-16" title="Mon Spent: 30m"></div>
+              </div>
+              <span class="font-mono text-mono-sm text-on-surface-muted" data-design-text-token="mono-sm">Mon</span>
+            </div>
+            <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+              <div class="flex items-end gap-1 h-40">
+                <div class="w-3.5 bg-primary rounded-t-sm h-28" title="Tue Earned: 52m"></div>
+                <div class="w-3.5 bg-secondary rounded-t-sm h-20" title="Tue Spent: 38m"></div>
+              </div>
+              <span class="font-mono text-mono-sm text-on-surface-muted" data-design-text-token="mono-sm">Tue</span>
+            </div>
+            <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+              <div class="flex items-end gap-1 h-40">
+                <div class="w-3.5 bg-primary rounded-t-sm h-20" title="Wed Earned: 38m"></div>
+                <div class="w-3.5 bg-secondary rounded-t-sm h-14" title="Wed Spent: 25m"></div>
+              </div>
+              <span class="font-mono text-mono-sm text-on-surface-muted" data-design-text-token="mono-sm">Wed</span>
+            </div>
+            <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+              <div class="flex items-end gap-1 h-40">
+                <div class="w-3.5 bg-primary rounded-t-sm h-32" title="Thu Earned: 60m"></div>
+                <div class="w-3.5 bg-secondary rounded-t-sm h-24" title="Thu Spent: 45m"></div>
+              </div>
+              <span class="font-mono text-mono-sm text-on-surface-muted" data-design-text-token="mono-sm">Thu</span>
+            </div>
+            <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+              <div class="flex items-end gap-1 h-40">
+                <div class="w-3.5 bg-primary rounded-t-sm h-28" title="Fri Earned: 50m"></div>
+                <div class="w-3.5 bg-secondary rounded-t-sm h-24" title="Fri Spent: 42m"></div>
+              </div>
+              <span class="font-mono text-mono-sm text-on-surface-muted" data-design-text-token="mono-sm">Fri</span>
+            </div>
+            <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+              <div class="flex items-end gap-1 h-40">
+                <div class="w-3.5 bg-primary rounded-t-sm h-28" title="Sat Earned: 50m"></div>
+                <div class="w-3.5 bg-secondary rounded-t-sm h-28" title="Sat Spent: 48m"></div>
+              </div>
+              <span class="font-mono text-mono-sm text-on-surface-muted" data-design-text-token="mono-sm">Sat</span>
+            </div>
+            <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+              <div class="flex items-end gap-1 h-40">
+                <div class="w-3.5 bg-primary rounded-t-sm h-24" title="Sun Earned: 45m"></div>
+                <div class="w-3.5 bg-secondary rounded-t-sm h-16" title="Sun Spent: 32m"></div>
+              </div>
+              <span class="font-mono text-mono-sm text-on-surface-muted" data-design-text-token="mono-sm">Sun</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Donut Chart: Effort Breakdown -->
+        <article class="lg:col-span-4 bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Effort Breakdown</h2>
+
+          <div class="flex items-center justify-center py-gutter-xs">
+            <div class="relative w-40 h-40 flex items-center justify-center">
+              <svg class="w-40 h-40 -rotate-90" viewBox="0 0 120 120" aria-hidden="true">
+                <!-- Reading 45% -->
+                <circle cx="60" cy="60" r="46" fill="none" stroke="#10B981" stroke-width="14" stroke-dasharray="130.06 289.03" stroke-dashoffset="0"></circle>
+                <!-- Workout 30% -->
+                <circle cx="60" cy="60" r="46" fill="none" stroke="#6FFBBE" stroke-width="14" stroke-dasharray="86.71 289.03" stroke-dashoffset="-130.06"></circle>
+                <!-- Focus 25% -->
+                <circle cx="60" cy="60" r="46" fill="none" stroke="#F59E0B" stroke-width="14" stroke-dasharray="72.26 289.03" stroke-dashoffset="-216.77"></circle>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span class="font-mono text-mono-lg text-on-surface tabular-nums" data-design-text-token="mono-lg">340m</span>
+                <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Earned</span>
+              </div>
+            </div>
+          </div>
+
+          <ul class="flex flex-col gap-gutter-xs">
+            <li class="flex items-center justify-between font-body text-body-md">
+              <span class="inline-flex items-center gap-gutter-sm text-on-surface">
+                <span class="w-2.5 h-2.5 rounded-full bg-primary" aria-hidden="true"></span>
+                <span data-design-text-token="body-md">Reading</span>
+              </span>
+              <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">45% • 153m</span>
+            </li>
+            <li class="flex items-center justify-between font-body text-body-md">
+              <span class="inline-flex items-center gap-gutter-sm text-on-surface">
+                <span class="w-2.5 h-2.5 rounded-full bg-on-primary-container" aria-hidden="true"></span>
+                <span data-design-text-token="body-md">Workout</span>
+              </span>
+              <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">30% • 102m</span>
+            </li>
+            <li class="flex items-center justify-between font-body text-body-md">
+              <span class="inline-flex items-center gap-gutter-sm text-on-surface">
+                <span class="w-2.5 h-2.5 rounded-full bg-secondary" aria-hidden="true"></span>
+                <span data-design-text-token="body-md">Focus</span>
+              </span>
+              <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">25% • 85m</span>
+            </li>
+          </ul>
+        </article>
+      </section>
+
+      <!-- Filterable Transaction Table -->
+      <section aria-labelledby="tx-table-title" class="bg-surface-container border border-outline-variant rounded-lg overflow-hidden">
+        <header class="flex flex-wrap items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md border-b border-outline-variant">
+          <h2 id="tx-table-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Transaction History</h2>
+          <div class="flex items-center gap-gutter-xs bg-surface-container-high border border-outline-variant rounded-full p-1" role="tablist" aria-label="Filter transactions">
+            <button type="button" role="tab" aria-selected="true" data-filter="all" class="px-gutter-md py-1 rounded-full bg-primary text-on-primary font-label text-label-sm">
+              <span data-design-text-token="label-sm">All</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter="earned" class="px-gutter-md py-1 rounded-full text-on-surface-muted hover:text-on-surface font-label text-label-sm">
+              <span data-design-text-token="label-sm">Earned</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter="spent" class="px-gutter-md py-1 rounded-full text-on-surface-muted hover:text-on-surface font-label text-label-sm">
+              <span data-design-text-token="label-sm">Spent</span>
+            </button>
+          </div>
+        </header>
+
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-container-high border-b border-outline-variant">
+              <tr>
+                <th scope="col" class="px-gutter-lg py-3 font-label text-label-sm text-on-surface-muted"><span data-design-text-token="label-sm">Date</span></th>
+                <th scope="col" class="px-gutter-lg py-3 font-label text-label-sm text-on-surface-muted"><span data-design-text-token="label-sm">Activity Type</span></th>
+                <th scope="col" class="px-gutter-lg py-3 font-label text-label-sm text-on-surface-muted"><span data-design-text-token="label-sm">Multiplier Applied</span></th>
+                <th scope="col" class="px-gutter-lg py-3 font-label text-label-sm text-on-surface-muted text-right"><span data-design-text-token="label-sm">Net Delta</span></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant">
+              <tr data-tx-type="earned">
+                <td class="px-gutter-lg py-3.5 font-mono text-mono-sm text-on-surface-muted tabular-nums"><span data-design-text-token="mono-sm">Dec 03, 10:14</span></td>
+                <td class="px-gutter-lg py-3.5 font-body text-body-md text-on-surface"><span data-design-text-token="body-md">Proof of Knowledge • Reading</span></td>
+                <td class="px-gutter-lg py-3.5 font-mono text-mono-sm text-on-surface-muted tabular-nums"><span data-design-text-token="mono-sm">1.25x</span></td>
+                <td class="px-gutter-lg py-3.5 font-mono text-mono-md text-primary tabular-nums text-right"><span data-design-text-token="mono-md">+25m</span></td>
+              </tr>
+              <tr data-tx-type="spent">
+                <td class="px-gutter-lg py-3.5 font-mono text-mono-sm text-on-surface-muted tabular-nums"><span data-design-text-token="mono-sm">Dec 03, 09:28</span></td>
+                <td class="px-gutter-lg py-3.5 font-body text-body-md text-on-surface"><span data-design-text-token="body-md">YouTube Distraction-Free Portal</span></td>
+                <td class="px-gutter-lg py-3.5 font-mono text-mono-sm text-on-surface-muted tabular-nums"><span data-design-text-token="mono-sm">1.00x</span></td>
+                <td class="px-gutter-lg py-3.5 font-mono text-mono-md text-secondary tabular-nums text-right"><span data-design-text-token="mono-md">-15m</span></td>
+              </tr>
+              <tr data-tx-type="earned">
+                <td class="px-gutter-lg py-3.5 font-mono text-mono-sm text-on-surface-muted tabular-nums"><span data-design-text-token="mono-sm">Dec 03, 07:45</span></td>
+                <td class="px-gutter-lg py-3.5 font-body text-body-md text-on-surface"><span data-design-text-token="body-md">Edge Pose Workout • 20 Squats</span></td>
+                <td class="px-gutter-lg py-3.5 font-mono text-mono-sm text-on-surface-muted tabular-nums"><span data-design-text-token="mono-sm">1.25x</span></td>
+                <td class="px-gutter-lg py-3.5 font-mono text-mono-md text-primary tabular-nums text-right"><span data-design-text-token="mono-md">+12m</span></td>
+              </tr>
+              <tr data-tx-type="earned">
+                <td class="px-gutter-lg py-3.5 font-mono text-mono-sm text-on-surface-muted tabular-nums"><span data-design-text-token="mono-sm">Dec 02, 16:10</span></td>
+                <td class="px-gutter-lg py-3.5 font-body text-body-md text-on-surface"><span data-design-text-token="body-md">Tab-Locked Focus • Deep Work</span></td>
+                <td class="px-gutter-lg py-3.5 font-mono text-mono-sm text-on-surface-muted tabular-nums"><span data-design-text-token="mono-sm">1.25x</span></td>
+                <td class="px-gutter-lg py-3.5 font-mono text-mono-md text-primary tabular-nums text-right"><span data-design-text-token="mono-md">+18m</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll('[data-filter]');
+    const rows = document.querySelectorAll('[data-tx-type]');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const filter = tab.getAttribute('data-filter');
+        tabs.forEach((t) => {
+          t.setAttribute('aria-selected', 'false');
+          t.className = 'px-gutter-md py-1 rounded-full text-on-surface-muted hover:text-on-surface font-label text-label-sm';
+        });
+        tab.setAttribute('aria-selected', 'true');
+        tab.className = 'px-gutter-md py-1 rounded-full bg-primary text-on-primary font-label text-label-sm';
+        rows.forEach((row) => {
+          const match = filter === 'all' || row.getAttribute('data-tx-type') === filter;
+          row.classList.toggle('hidden', !match);
+        });
+      });
+    });
+  </script>
+
+
+</body></html>

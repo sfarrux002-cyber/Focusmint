@@ -1,0 +1,231 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FocusMint — Proof of Knowledge Capture</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#090D16',
+        'on-surface': '#EEF0FE',
+        'on-surface-muted': '#8D909D',
+        'surface-container': '#111827',
+        'surface-container-high': '#181B25',
+        'surface-tint': '#121E18',
+        'outline': '#434751',
+        'outline-variant': '#1F2937',
+        'primary': '#10B981',
+        'on-primary': '#002113',
+        'primary-container': '#003824',
+        'on-primary-container': '#6FFBBE',
+        'secondary': '#F59E0B',
+        'on-secondary': '#2A1700',
+        'secondary-container': '#472A00',
+        'on-secondary-container': '#FFDDB8',
+        'error': '#FF5449',
+        'on-error': '#2A2A2A',
+        'error-container': '#690005',
+        'on-error-container': '#FFDAD6',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Mono"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500;600;700&amp;family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] max-w-4xl mx-auto px-page-margin py-gutter-lg flex flex-col gap-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation Bar -->
+    <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <a href="../earn-time-hub/EarnTimeTaskSelectionHub.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Task Selection Hub" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container border border-outline-variant text-on-surface transition-colors duration-state-change hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col">
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Proof of Knowledge</h1>
+          <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Capture 1–3 pages of your book or handwritten notes for on-device OCR</p>
+        </div>
+      </div>
+
+      <span data-component-id="badge-streak" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-primary-container/60 border border-primary text-on-primary-container font-mono text-mono-sm tabular-nums">
+        <span class="material-symbols-outlined text-title-md text-secondary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>
+        <span data-design-text-token="mono-sm">7d • 1.25x</span>
+      </span>
+    </header>
+
+    <!-- Main Centered Upload & OCR Card -->
+    <main class="flex flex-col gap-gutter-lg">
+      <section data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container border border-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-lg">
+        <!-- Source Type Toggle -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Source Material</span>
+          <div class="inline-flex items-center gap-gutter-xs bg-surface-container-high border border-outline-variant rounded-full p-1" role="radiogroup" aria-label="Source type">
+            <button type="button" role="radio" aria-checked="true" data-source-toggle="physical" class="px-gutter-md py-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">Physical Book/Notes (+25m)</span>
+            </button>
+            <button type="button" role="radio" aria-checked="false" data-source-toggle="digital" class="px-gutter-md py-1.5 rounded-full text-on-surface-muted hover:text-on-surface font-label text-label-sm transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">Digital Notes (-25% penalty)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Drag & Drop / Camera Capture Zone -->
+        <div class="border-2 border-dashed border-outline hover:border-primary rounded-xl bg-surface p-gutter-xl flex flex-col items-center justify-center text-center gap-gutter-md transition-colors duration-state-change">
+          <div class="w-16 h-16 rounded-full bg-primary-container border border-primary flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">photo_camera</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Drop 1–3 page photos or open camera</h2>
+            <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+              Processed locally before quiz generation • 2 of 3 pages staged
+            </p>
+          </div>
+
+          <!-- Staged Page Thumbnails (Clean Minimalist SVG Page Previews) -->
+          <div class="grid grid-cols-3 gap-gutter-md w-full max-w-md pt-gutter-xs">
+            <div class="aspect-[3/4] rounded-md bg-surface-container border border-primary/60 p-gutter-sm flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">P.1</span>
+                <span class="material-symbols-outlined text-body-md text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+              </div>
+              <svg viewBox="0 0 80 64" class="w-full opacity-70" aria-hidden="true">
+                <line x1="6" y1="10" x2="74" y2="10" stroke="#8D909D" stroke-width="3" stroke-linecap="round"></line>
+                <line x1="6" y1="22" x2="68" y2="22" stroke="#434751" stroke-width="3" stroke-linecap="round"></line>
+                <line x1="6" y1="34" x2="72" y2="34" stroke="#434751" stroke-width="3" stroke-linecap="round"></line>
+                <line x1="6" y1="46" x2="54" y2="46" stroke="#434751" stroke-width="3" stroke-linecap="round"></line>
+              </svg>
+              <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">184 wds</span>
+            </div>
+
+            <div class="aspect-[3/4] rounded-md bg-surface-container border border-primary/60 p-gutter-sm flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">P.2</span>
+                <span class="material-symbols-outlined text-body-md text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+              </div>
+              <svg viewBox="0 0 80 64" class="w-full opacity-70" aria-hidden="true">
+                <line x1="6" y1="10" x2="70" y2="10" stroke="#8D909D" stroke-width="3" stroke-linecap="round"></line>
+                <line x1="6" y1="22" x2="74" y2="22" stroke="#434751" stroke-width="3" stroke-linecap="round"></line>
+                <line x1="6" y1="34" x2="62" y2="34" stroke="#434751" stroke-width="3" stroke-linecap="round"></line>
+                <line x1="6" y1="46" x2="48" y2="46" stroke="#434751" stroke-width="3" stroke-linecap="round"></line>
+              </svg>
+              <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">128 wds</span>
+            </div>
+
+            <button type="button" class="aspect-[3/4] rounded-md bg-surface-container-high border border-dashed border-outline-variant hover:border-primary p-gutter-sm flex flex-col items-center justify-center gap-gutter-xs text-on-surface-muted hover:text-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">add_a_photo</span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Add Page 3</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Client-Side Quality Checklist Pill Bar -->
+        <div class="flex flex-wrap items-center justify-center gap-gutter-sm px-gutter-md py-3 rounded-full bg-surface-tint border border-primary/40">
+          <span class="material-symbols-outlined text-title-md text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+          <span class="font-mono text-mono-sm text-on-primary-container tabular-nums" data-design-text-token="mono-sm">
+            Sharpness: Optimal • Luminance: Good • Min 120 words
+          </span>
+        </div>
+
+        <!-- Primary CTA + Scanning State Preview -->
+        <div class="flex flex-col gap-gutter-md">
+          <button id="verify-ocr-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full py-3.5 px-gutter-lg rounded-full bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm transition-opacity duration-state-change hover:opacity-90">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">document_scanner</span>
+            <span data-design-text-token="label-lg">Verify Text &amp; Start 3-Question Quiz</span>
+          </button>
+
+          <!-- Loading / Scanning State Preview -->
+          <div class="rounded-lg bg-surface-container-high border border-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-primary shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">manage_search</span>
+              </span>
+              <div class="flex flex-col">
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">OCR Scan Preview: Extracting key concepts...</span>
+                <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">312 words indexed • Generating 3 comprehension checks</span>
+              </div>
+            </div>
+            <span class="font-mono text-mono-sm text-primary tabular-nums shrink-0" data-design-text-token="mono-sm">78%</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const toggles = document.querySelectorAll('[data-source-toggle]');
+    toggles.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        toggles.forEach((other) => {
+          other.setAttribute('aria-checked', 'false');
+          other.className = 'px-gutter-md py-1.5 rounded-full text-on-surface-muted hover:text-on-surface font-label text-label-sm transition-colors duration-state-change';
+        });
+        btn.setAttribute('aria-checked', 'true');
+        btn.className = 'px-gutter-md py-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change';
+      });
+    });
+  </script>
+
+
+</body></html>

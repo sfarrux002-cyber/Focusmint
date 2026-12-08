@@ -1,0 +1,299 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FocusMint — Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#090D16',
+        'on-surface': '#EEF0FE',
+        'on-surface-muted': '#8D909D',
+        'surface-container': '#111827',
+        'surface-container-high': '#181B25',
+        'surface-tint': '#121E18',
+        'outline': '#434751',
+        'outline-variant': '#1F2937',
+        'primary': '#10B981',
+        'on-primary': '#002113',
+        'primary-container': '#003824',
+        'on-primary-container': '#6FFBBE',
+        'secondary': '#F59E0B',
+        'on-secondary': '#2A1700',
+        'secondary-container': '#472A00',
+        'on-secondary-container': '#FFDDB8',
+        'error': '#FF5449',
+        'on-error': '#2A2A2A',
+        'error-container': '#690005',
+        'on-error-container': '#FFDAD6',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Mono"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500;600;700&amp;family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] max-w-6xl mx-auto px-page-margin py-gutter-lg flex flex-col gap-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Minimal Header -->
+    <header class="flex items-center justify-between gap-gutter-md py-gutter-xs">
+      <div class="flex items-center gap-gutter-lg">
+        <a href="#" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg">
+          <span class="w-9 h-9 rounded-md bg-primary-container border border-primary flex items-center justify-center">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="8" stroke="#10B981" stroke-width="2.2"></circle>
+              <path d="M12 7.5V12L15 14" stroke="#6FFBBE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </span>
+          <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">FocusMint</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden sm:flex items-center gap-gutter-xs bg-surface-container border border-outline-variant rounded-full p-1">
+          <a href="#" aria-current="page" class="px-gutter-md py-1.5 rounded-full bg-surface-container-high text-on-surface font-label text-label-sm">
+            <span data-design-text-token="label-sm">Dashboard</span>
+          </a>
+          <a href="../analytics-ledger/AnalyticsAndTimeLedger.html" class="px-gutter-md py-1.5 rounded-full text-on-surface-muted hover:text-on-surface font-label text-label-sm transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">Analytics</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-gutter-md">
+        <!-- Glowing Streak Pill Badge -->
+        <span data-component-id="badge-streak" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-primary-container/60 border border-primary text-on-primary-container font-mono text-mono-sm tabular-nums shadow-sm">
+          <span class="material-symbols-outlined text-title-md text-secondary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>
+          <span data-design-text-token="mono-sm">7d • 1.25x</span>
+        </span>
+
+        <!-- Profile Avatar -->
+        <button type="button" aria-label="Account profile" class="w-10 h-10 rounded-full bg-surface-container border border-outline-variant flex items-center justify-center overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="8.5" r="3.5" stroke="#10B981" stroke-width="1.8"></circle>
+            <path d="M5.5 19.5C6.8 16.2 9.2 14.5 12 14.5C14.8 14.5 17.2 16.2 18.5 19.5" stroke="#6FFBBE" stroke-width="1.8" stroke-linecap="round"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex flex-col gap-gutter-lg">
+
+      <!-- Hero Time Wallet Card -->
+      <section aria-labelledby="wallet-title">
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container border border-outline-variant rounded-xl p-gutter-xl flex flex-col md:flex-row items-center justify-between gap-gutter-xl">
+          <div class="flex flex-col sm:flex-row items-center gap-gutter-xl">
+            <!-- Circular Progress Arc -->
+            <div class="relative w-44 h-44 flex items-center justify-center shrink-0">
+              <svg class="w-44 h-44 -rotate-90" viewBox="0 0 160 160" aria-hidden="true">
+                <circle cx="80" cy="80" r="68" fill="none" stroke="#181B25" stroke-width="10"></circle>
+                <circle cx="80" cy="80" r="68" fill="none" stroke="#10B981" stroke-width="10" stroke-linecap="round" stroke-dasharray="427.26" stroke-dashoffset="296.71"></circle>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                <span class="font-mono text-display-lg-mobile md:text-display-lg text-on-surface tabular-nums" data-design-text-token="display-lg">55</span>
+                <span class="font-mono text-mono-sm text-primary tracking-wider" data-design-text-token="mono-sm">MIN</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col items-center sm:items-start text-center sm:text-left gap-gutter-sm">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant font-label text-label-sm text-on-surface-muted">
+                <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm">Wallet Active</span>
+              </span>
+              <h1 id="wallet-title" class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Time Wallet</h1>
+              <p class="font-mono text-mono-md text-on-surface-muted tabular-nums" data-design-text-token="mono-md">Daily Cap: 55 / 180 min</p>
+            </div>
+          </div>
+
+          <!-- Two Side-by-Side Pill Buttons -->
+          <div class="flex flex-wrap items-center justify-center gap-gutter-md shrink-0">
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-full bg-primary text-on-primary font-label text-label-lg transition-opacity duration-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+              <span data-design-text-token="label-lg">Earn Time</span>
+            </button>
+
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-full bg-secondary text-on-secondary font-label text-label-lg transition-opacity duration-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+              <span data-design-text-token="label-lg">Spend Time</span>
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <!-- 3-Column Daily Category Cap Cards -->
+      <section aria-label="Daily Category Caps" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-8 h-8 rounded-md bg-primary-container flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+              </span>
+              <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Reading</h2>
+            </div>
+            <span class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">25 / 60m</span>
+          </header>
+          <div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+            <div class="h-full bg-primary rounded-full w-5/12"></div>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-8 h-8 rounded-md bg-primary-container flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">fitness_center</span>
+              </span>
+              <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Workout</h2>
+            </div>
+            <span class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">12 / 30m</span>
+          </header>
+          <div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+            <div class="h-full bg-primary rounded-full w-2/5"></div>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-8 h-8 rounded-md bg-primary-container flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock_clock</span>
+              </span>
+              <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Focus</h2>
+            </div>
+            <span class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">18 / 60m</span>
+          </header>
+          <div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+            <div class="h-full bg-primary rounded-full w-3/12"></div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Time Ledger List -->
+      <section aria-labelledby="ledger-heading" class="bg-surface-container border border-outline-variant rounded-lg overflow-hidden">
+        <header class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md border-b border-outline-variant">
+          <h2 id="ledger-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Time Ledger</h2>
+          <a href="../analytics-ledger/AnalyticsAndTimeLedger.html" class="font-label text-label-sm text-primary hover:underline">
+            <span data-design-text-token="label-sm">View full ledger</span>
+          </a>
+        </header>
+
+        <ul class="divide-y divide-outline-variant">
+          <li class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-10 h-10 rounded-md bg-primary-container flex items-center justify-center text-primary shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+              </span>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Proof of Knowledge • Thinking in Systems</span>
+                <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">Today, 10:14 AM • 1.25x streak</span>
+              </div>
+            </div>
+            <span class="font-mono text-mono-md text-primary tabular-nums shrink-0" data-design-text-token="mono-md">+25m</span>
+          </li>
+
+          <li class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-10 h-10 rounded-md bg-secondary-container flex items-center justify-center text-secondary shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_display</span>
+              </span>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">YouTube Distraction-Free Portal</span>
+                <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">Today, 09:28 AM • Session saved</span>
+              </div>
+            </div>
+            <span class="font-mono text-mono-md text-secondary tabular-nums shrink-0" data-design-text-token="mono-md">-15m</span>
+          </li>
+
+          <li class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-10 h-10 rounded-md bg-primary-container flex items-center justify-center text-primary shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">fitness_center</span>
+              </span>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Edge Pose Workout • 20 Squats</span>
+                <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">Today, 07:45 AM • On-device AI</span>
+              </div>
+            </div>
+            <span class="font-mono text-mono-md text-primary tabular-nums shrink-0" data-design-text-token="mono-md">+12m</span>
+          </li>
+
+          <li class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-10 h-10 rounded-md bg-primary-container flex items-center justify-center text-primary shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock_clock</span>
+              </span>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Tab-Locked Focus • Deep Work Sprint</span>
+                <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">Yesterday, 04:10 PM • Unbroken</span>
+              </div>
+            </div>
+            <span class="font-mono text-mono-md text-primary tabular-nums shrink-0" data-design-text-token="mono-md">+18m</span>
+          </li>
+        </ul>
+      </section>
+
+    </main>
+  </div>
+
+
+</body></html>

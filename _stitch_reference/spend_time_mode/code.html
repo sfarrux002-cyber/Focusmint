@@ -1,0 +1,201 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FocusMint — Spend Time Mode</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#090D16',
+        'on-surface': '#EEF0FE',
+        'on-surface-muted': '#8D909D',
+        'surface-container': '#111827',
+        'surface-container-high': '#181B25',
+        'surface-tint': '#121E18',
+        'outline': '#434751',
+        'outline-variant': '#1F2937',
+        'primary': '#10B981',
+        'on-primary': '#002113',
+        'primary-container': '#003824',
+        'on-primary-container': '#6FFBBE',
+        'secondary': '#F59E0B',
+        'on-secondary': '#2A1700',
+        'secondary-container': '#472A00',
+        'on-secondary-container': '#FFDDB8',
+        'error': '#FF5449',
+        'on-error': '#2A2A2A',
+        'error-container': '#690005',
+        'on-error-container': '#FFDAD6',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Mono"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500;600;700&amp;family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] max-w-6xl mx-auto px-page-margin py-gutter-lg flex flex-col gap-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 56px Floating Control Bar -->
+    <header class="h-14 px-gutter-md rounded-full bg-surface-container/90 backdrop-blur-md border border-outline-variant flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container border border-secondary text-on-secondary-container font-label text-label-sm">
+          <span class="material-symbols-outlined text-body-md text-secondary" aria-hidden="true">smart_display</span>
+          <span data-design-text-token="label-sm">YouTube Distraction-Free Portal</span>
+        </span>
+      </div>
+
+      <!-- Tabular Countdown Timer + Shrinking Amber Progress Bar -->
+      <div class="flex flex-col items-center gap-1 min-w-36">
+        <span class="font-mono text-mono-lg text-secondary tabular-nums leading-none" data-design-text-token="mono-lg">14:22</span>
+        <div class="w-36 h-1 bg-surface-container-high rounded-full overflow-hidden">
+          <div class="h-full bg-secondary rounded-full w-3/5"></div>
+        </div>
+      </div>
+
+      <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded-full bg-secondary text-on-secondary font-label text-label-sm transition-opacity duration-state-change hover:opacity-90">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">pause_circle</span>
+        <span data-design-text-token="label-sm">Stop &amp; Save Minutes</span>
+      </button>
+    </header>
+
+    <!-- Main Content: Distraction-Free Video Player + Time Expired Lock Overlay Preview -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+      <!-- Distraction-Free Dark Video Player Frame -->
+      <section aria-label="Distraction-free video player" class="lg:col-span-8 bg-surface-container border border-outline-variant rounded-xl overflow-hidden flex flex-col">
+        <div class="relative aspect-video bg-surface-container-high">
+          <!-- Minimalist Dark Geometric Video Frame -->
+          <div class="w-full h-full bg-surface flex items-center justify-center relative overflow-hidden">
+            <svg class="absolute inset-0 w-full h-full opacity-40" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <radialGradient id="amber-stage" cx="50%" cy="45%" r="50%">
+                  <stop offset="0%" stop-color="#472A00" stop-opacity="0.65"></stop>
+                  <stop offset="100%" stop-color="#090D16" stop-opacity="0"></stop>
+                </radialGradient>
+              </defs>
+              <rect width="800" height="450" fill="url(#amber-stage)"></rect>
+              <circle cx="400" cy="200" r="110" fill="none" stroke="#1F2937" stroke-width="1.5"></circle>
+              <circle cx="400" cy="200" r="165" fill="none" stroke="#1F2937" stroke-width="1" stroke-dasharray="6 6"></circle>
+            </svg>
+            <div class="relative z-10 flex flex-col items-center gap-gutter-sm text-center pb-12">
+              <span class="w-16 h-16 rounded-full bg-secondary-container border border-secondary flex items-center justify-center text-secondary">
+                <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">smart_display</span>
+              </span>
+              <span class="font-mono text-mono-sm text-on-surface-muted" data-design-text-token="mono-sm">ACTIVE STREAM • DISTRACTION-FREE</span>
+            </div>
+          </div>
+          <!-- Minimal Player Controls Overlay -->
+          <div class="absolute inset-x-0 bottom-0 p-gutter-md bg-surface/85 backdrop-blur-md border-t border-outline-variant flex flex-col gap-gutter-xs">
+            <div class="w-full h-1 bg-outline-variant rounded-full overflow-hidden">
+              <div class="h-full bg-secondary w-2/5 rounded-full"></div>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <button type="button" aria-label="Pause video" class="text-on-surface hover:text-secondary">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">pause</span>
+                </button>
+                <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">12:08 / 28:40</span>
+              </div>
+              <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Recommended feeds hidden</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+            The Architecture of Deep Focus — Minimalist Studio Documentary
+          </h1>
+          <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+            FocusMint Portal strips autoplay, sidebars, and comment threads so every spent minute stays intentional.
+          </p>
+        </div>
+      </section>
+
+      <!-- Side-by-Side Preview: Time Expired Lock Overlay -->
+      <aside aria-label="Time Expired Lock Overlay preview" class="lg:col-span-4 flex flex-col gap-gutter-sm">
+        <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Preview: Expiry State</span>
+        <div class="flex-1 rounded-xl border border-outline-variant bg-surface-container/80 backdrop-blur-md p-gutter-xl flex flex-col items-center justify-center text-center gap-gutter-lg">
+          <div class="w-16 h-16 rounded-full bg-secondary-container border border-secondary flex items-center justify-center text-secondary">
+            <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">shield_lock</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <p class="font-mono text-mono-lg text-secondary tabular-nums" data-design-text-token="mono-lg">00:00 — Time&#39;s Up</p>
+            <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+              Your Warm Amber session has ended. Complete a quick proof of effort to unlock more time.
+            </p>
+          </div>
+
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full py-3.5 px-gutter-md rounded-full bg-primary text-on-primary font-label text-label-lg transition-opacity duration-state-change hover:opacity-90">
+            <span data-design-text-token="label-lg">+ Earn 10m with 20 Squats</span>
+          </button>
+        </div>
+      </aside>
+
+    </main>
+  </div>
+
+
+</body></html>
