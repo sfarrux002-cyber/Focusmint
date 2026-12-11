@@ -30,10 +30,19 @@ export async function apiFetch<T>(url: string, init: RequestInit = {}): Promise<
     cache: 'no-store',
   });
 
-  const payload = await res.json().catch(() => ({}));
+  const rawText = await res.text().catch(() => '');
+  let payload: { error?: { code?: string; message?: string; [k: string]: unknown } } = {};
+  if (rawText) {
+    try {
+      payload = JSON.parse(rawText);
+    } catch {
+      payload = {};
+    }
+  }
   if (!res.ok) {
     const err = payload?.error ?? {};
-    throw new ClientApiError(res.status, err.code ?? 'http_error', err.message ?? `Request failed (${res.status})`, err);
+    const fallbackMsg = rawText ? rawText.slice(0, 300) : `Request failed (${res.status})`;
+    throw new ClientApiError(res.status, err.code ?? 'http_error', err.message ?? fallbackMsg, err);
   }
   return payload as T;
 }

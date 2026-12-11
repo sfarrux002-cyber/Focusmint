@@ -37,7 +37,9 @@ export function route(handler: (ctx: Ctx) => Promise<Response>) {
         return json({ error: { code: err.code, message: err.message, ...err.extra } }, err.status);
       }
       console.error('[focusmint:api]', err);
-      return json({ error: { code: 'internal', message: 'Something went wrong. Please try again.' } }, 500);
+      const message = err instanceof Error && err.message ? err.message : 'Unexpected internal server error.';
+      const details = err instanceof Error ? err.name : String(err);
+      return json({ error: { code: 'internal_error', message, details } }, 500);
     }
   };
 }

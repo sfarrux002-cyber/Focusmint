@@ -36,6 +36,17 @@ interface StagedPage {
   report: ImageQualityReport;
 }
 
+function formatClientError(e: unknown, fallback: string): string {
+  if (e instanceof ClientApiError) {
+    const details =
+      typeof e.extra?.details === 'string' && e.extra.details && e.extra.details !== e.message
+        ? ` — ${e.extra.details}`
+        : '';
+    return `HTTP ${e.status} [${e.code}]: ${e.message}${details}`;
+  }
+  return e instanceof Error ? e.message : fallback;
+}
+
 export default function ReadingPage() {
   const router = useRouter();
   const { wallet, refresh } = useWallet();
@@ -125,11 +136,7 @@ export default function ReadingPage() {
       setSubmitError(null);
       setQuiz(res);
     } catch (e) {
-      if (e instanceof ClientApiError) {
-        setError(e.message);
-      } else {
-        setError(e instanceof Error ? e.message : 'OCR verification failed.');
-      }
+      setError(formatClientError(e, 'OCR verification failed.'));
     } finally {
       window.clearInterval(ticker);
       setScanningOcr(false);
@@ -153,7 +160,7 @@ export default function ReadingPage() {
       await refresh();
       broadcastWalletChange();
     } catch (e) {
-      setSubmitError(e instanceof Error ? e.message : 'Failed to submit quiz answers.');
+      setSubmitError(formatClientError(e, 'Failed to submit quiz answers.'));
     } finally {
       setSubmittingQuiz(false);
     }

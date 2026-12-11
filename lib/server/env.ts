@@ -7,8 +7,8 @@ export const env = {
   supabaseServiceKey: process.env.SUPABASE_SERVICE_ROLE_KEY ?? '',
   redisUrl: process.env.UPSTASH_REDIS_REST_URL ?? '',
   redisToken: process.env.UPSTASH_REDIS_REST_TOKEN ?? '',
-  geminiKey: process.env.GEMINI_API_KEY ?? process.env.GOOGLE_API_KEY ?? '',
-  geminiModel: process.env.GEMINI_MODEL ?? 'gemini-2.5-flash',
+  geminiKey: process.env.GEMINI_API_KEY?.trim() || process.env.GOOGLE_API_KEY?.trim() || '',
+  geminiModel: process.env.GEMINI_MODEL?.trim() || 'gemini-2.5-flash',
   focusDurationSecs: clampInt(process.env.FOCUS_DURATION_SECONDS, 25 * 60, 30, 3 * 60 * 60),
 };
 

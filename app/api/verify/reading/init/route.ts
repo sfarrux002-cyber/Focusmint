@@ -62,8 +62,25 @@ export const POST = route(async ({ user, req }) => {
     return { mimeType, data };
   });
 
+  const geminiKey = process.env.GEMINI_API_KEY?.trim() || process.env.GOOGLE_API_KEY?.trim() || '';
+  if (!geminiKey) {
+    throw new ApiError(
+      500,
+      'missing_gemini_api_key',
+      'GEMINI_API_KEY is missing on the server. Set GEMINI_API_KEY in your environment variables.',
+    );
+  }
+
   const declaredSource: ReadingSource = body.source === 'digital' ? 'digital' : 'physical';
-  const analysis = await analyzeReading(images);
+  let analysis;
+  try {
+    analysis = await analyzeReading(images);
+  } catch (err) {
+    const message = err instanceof Error && err.message ? err.message : String(err);
+    throw new ApiError(502, 'gemini_api_error', `Gemini OCR/quiz generation failed: ${message}`, {
+      details: message,
+    });
+  }
 
   if (!analysis.isReadingMaterial) {
     throw new ApiError(422, 'not_reading_material', analysis.rejectionReason || 'No readable passage detected in the photo(s).');

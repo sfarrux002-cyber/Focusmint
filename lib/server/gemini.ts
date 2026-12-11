@@ -1,7 +1,7 @@
 import 'server-only';
 import { GoogleGenAI, Type } from '@google/genai';
 import { READING } from '../constants';
-import { env, hasGemini } from './env';
+import { env } from './env';
 
 export interface QuizQuestion {
   prompt: string;
@@ -83,16 +83,55 @@ const SYSTEM_INSTRUCTION = `You are FocusMint's "Proof of Knowledge" verifier.
 Respond with JSON only.`;
 
 let client: GoogleGenAI | null = null;
-function ai() {
-  if (!client) client = new GoogleGenAI({ apiKey: env.geminiKey });
+let clientKey = '';
+function ai(apiKey: string) {
+  if (!client || clientKey !== apiKey) {
+    client = new GoogleGenAI({ apiKey });
+    clientKey = apiKey;
+  }
   return client;
 }
 
-export async function analyzeReading(images: ImagePart[]): Promise<ReadingAnalysis> {
-  if (!hasGemini) return demoAnalysis();
+function stripMarkdownFences(raw: string): string {
+  let text = raw.trim();
+  const fenced = text.match(/^```(?:json)?\s*([\s\S]*?)\s*```$/i);
+  if (fenced?.[1]) {
+    text = fenced[1].trim();
+  } else {
+    text = text.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+  }
+  return text;
+}
 
-  const response = await ai().models.generateContent({
-    model: env.geminiModel,
+function parseGeminiJson(raw: string): ReadingAnalysis {
+  const cleaned = stripMarkdownFences(raw);
+  try {
+    return JSON.parse(cleaned) as ReadingAnalysis;
+  } catch (firstErr) {
+    const start = cleaned.indexOf('{');
+    const end = cleaned.lastIndexOf('}');
+    if (start !== -1 && end > start) {
+      try {
+        return JSON.parse(cleaned.slice(start, end + 1)) as ReadingAnalysis;
+      } catch {
+        // fall through to throw descriptive error
+      }
+    }
+    const reason = firstErr instanceof Error ? firstErr.message : 'Invalid JSON syntax';
+    throw new Error(`Gemini returned malformed JSON (${reason}).`);
+  }
+}
+
+export async function analyzeReading(images: ImagePart[]): Promise<ReadingAnalysis> {
+  const apiKey = process.env.GEMINI_API_KEY?.trim() || process.env.GOOGLE_API_KEY?.trim() || env.geminiKey;
+  if (!apiKey) {
+    throw new Error('GEMINI_API_KEY is missing on the server.');
+  }
+
+  const model = process.env.GEMINI_MODEL?.trim() || env.geminiModel || 'gemini-2.5-flash';
+
+  const response = await ai(apiKey).models.generateContent({
+    model,
     contents: [
       {
         role: 'user',
@@ -112,8 +151,10 @@ export async function analyzeReading(images: ImagePart[]): Promise<ReadingAnalys
   });
 
   const raw = response.text;
-  if (!raw) throw new Error('gemini_empty_response');
-  const parsed = JSON.parse(raw) as ReadingAnalysis;
+  if (!raw || !raw.trim()) {
+    throw new Error('Gemini returned an empty response.');
+  }
+  const parsed = parseGeminiJson(raw);
   return sanitize(parsed);
 }
 
@@ -134,61 +175,5 @@ function sanitize(a: ReadingAnalysis): ReadingAnalysis {
     title: String(a.title ?? 'Untitled reading').slice(0, 60),
     extractedText: String(a.extractedText ?? ''),
     questions,
-  };
-}
-
-/** Deterministic fallback so the full flow is testable without a Gemini key. */
-function demoAnalysis(): ReadingAnalysis {
-  const passage = `A system is an interconnected set of elements that is coherently organized in a way that achieves something.
-A stock is the foundation of any system: it is the memory of the history of changing flows within the system. Stocks change over
-time through the actions of flows. Inflows fill a stock and outflows drain it. When a stock grows, the growth itself can feed
-back to increase the inflow even further. This is a reinforcing feedback loop: each increase in the stock compounds future
-inflows in the same direction, which is why populations, savings accounts and rumours can grow exponentially. Balancing
-feedback loops do the opposite. They are goal-seeking structures that oppose whatever direction of change is imposed on the
-system, pushing the stock toward a target level, as a thermostat does with room temperature. Because information about the
-stock takes time to arrive and decisions take time to act, balancing loops with delays commonly overshoot and oscillate around
-their goals. Understanding which loop dominates at a given moment explains much of a system's behaviour over time, and the
-leverage points that change that dominance are often counter-intuitive and far from the visible symptoms of a problem.`;
-  return {
-    isReadingMaterial: true,
-    rejectionReason: '',
-    detectedSource: 'physical_book',
-    title: 'Thinking in Systems (demo passage)',
-    extractedText: `${passage} [demo:${Date.now()}]`,
-    questions: [
-      {
-        prompt: 'According to the passage, why do reinforcing loops accelerate system behaviour over time?',
-        options: [
-          'They introduce external delays that dampen any initial oscillation.',
-          'Each increase in the stock compounds future inflows in the same direction.',
-          'They cap resource consumption automatically once a threshold is met.',
-          'They eliminate outflows completely during periods of high demand.',
-        ],
-        correctIndex: 1,
-        explanation: 'The text says growth feeds back to increase inflow further, compounding in the same direction.',
-      },
-      {
-        prompt: 'What causes balancing loops to overshoot and oscillate around their goals?',
-        options: [
-          'Their inflows are always larger than their outflows.',
-          'They have no target level to seek.',
-          'Delays in information and in acting on decisions.',
-          'Reinforcing loops cancel them out completely.',
-        ],
-        correctIndex: 2,
-        explanation: 'The passage attributes oscillation to delays in information arriving and decisions taking effect.',
-      },
-      {
-        prompt: 'How does the passage describe a stock?',
-        options: [
-          'The memory of the history of changing flows within the system.',
-          'A leverage point that is always close to visible symptoms.',
-          'A temporary flow that disappears when inflows stop.',
-          'A goal-seeking structure that opposes change.',
-        ],
-        correctIndex: 0,
-        explanation: 'A stock is called “the memory of the history of changing flows within the system”.',
-      },
-    ],
   };
 }
